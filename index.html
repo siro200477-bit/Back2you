@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Back2you | هنا حل مشاكلك</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cairo','Inter',sans-serif;min-height:100vh;color:white;background:#100b1c}
+.hidden{display:none!important}
+button,input,textarea,select{font-family:inherit}
+button{cursor:pointer}
+.glass{
+background:rgba(255,255,255,.075);
+border:1px solid rgba(255,255,255,.18);
+backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px);
+box-shadow:0 20px 70px rgba(0,0,0,.3);
+}
+
+/* ============ شاشة الدخول ============ */
+#authPage{
+min-height:100vh;display:flex;align-items:center;justify-content:center;
+padding:20px;position:relative;overflow:hidden;
+background-color:#0a0616;
+background-image:linear-gradient(135deg,rgba(10,6,20,0.78),rgba(25,12,45,0.88)),var(--login-bg-image,none);
+background-size:cover;background-position:center;
+}
+#authPage::before,#authPage::after{
+content:'';position:absolute;border-radius:50%;
+filter:blur(90px);opacity:.55;pointer-events:none;z-index:0;
+}
+#authPage::before{
+width:520px;height:520px;
+background:radial-gradient(circle,#9252d6,transparent 70%);
+top:-140px;right:-140px;animation:float1 18s ease-in-out infinite;
+}
+#authPage::after{
+width:440px;height:440px;
+background:radial-gradient(circle,#4a2b7a,transparent 70%);
+bottom:-140px;left:-140px;animation:float2 22s ease-in-out infinite;
+}
+@keyframes float1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-50px,40px) scale(1.1)}}
+@keyframes float2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,-30px) scale(1.15)}}
+
+/* ============ مطر الكلمات ============ */
+#rainLayer{
+position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1;
+}
+.rain-word{
+position:absolute;top:-60px;
+font-family:'Cairo',sans-serif;
+font-weight:700;white-space:nowrap;
+color:rgba(212,165,255,.5);
+text-shadow:0 0 20px rgba(168,109,255,.6);
+animation:rainFall linear infinite;
+user-select:none;
+}
+@keyframes rainFall{
+0%{transform:translateY(-60px) rotate(-3deg);opacity:0}
+10%{opacity:1}
+90%{opacity:1}
+100%{transform:translateY(110vh) rotate(3deg);opacity:0}
+}
+
+.login-card{
+width:100%;max-width:440px;padding:48px 38px;
+border-radius:26px;text-align:center;
+position:relative;z-index:10;
+}
+.logo{
+font-family:'Inter',sans-serif;
+font-size:40px;font-weight:800;letter-spacing:-2px;
+background:linear-gradient(90deg,#fff,#d4a5ff,#a66bff);
+-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.tagline{font-size:15px;color:#e0c5ff;margin:14px 0 6px;font-weight:600}
+.subtitle{font-size:11px;letter-spacing:2px;color:#a895c0;margin-bottom:32px}
+h2{font-size:23px;margin-bottom:8px;font-weight:700}
+.muted{color:#b8a9c9;font-size:13px;line-height:1.8}
+.field{text-align:right;margin:18px 0}
+label{display:block;font-size:13.5px;color:#e0d2ef;margin-bottom:9px;font-weight:600}
+input,textarea,select{
+width:100%;padding:14px 16px;
+border:1px solid #ffffff24;border-radius:12px;
+background:#ffffff0c;color:white;outline:none;
+font-size:14px;transition:.2s;
+}
+input:focus,textarea:focus,select:focus{border-color:#b77aff;background:#ffffff12}
+input::placeholder,textarea::placeholder{color:#9889a9;font-size:13px}
+select option{background:#251733;color:white}
+input[type="email"],input[type="password"]{direction:ltr;text-align:left}
+
+.primary{
+width:100%;padding:15px;border:0;border-radius:12px;
+font-weight:700;margin-top:14px;font-size:15px;
+background:linear-gradient(100deg,#9252d6,#bd7aff);
+color:white;box-shadow:0 8px 25px #974fdc40;transition:.2s;
+}
+.primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px #974fdc60}
+.primary.danger{background:linear-gradient(100deg,#a33,#c44)}
+.link{color:#d4a5ff;background:none;border:0;margin-top:18px;font-size:13.5px;font-weight:600}
+.link:hover{color:#e8c9ff}
+.status{font-size:12.5px;color:#e0c5ff;margin-top:15px;min-height:20px;line-height:1.7}
+
+/* ============ التطبيق ============ */
+#appPage{
+max-width:1150px;margin:auto;padding:20px;min-height:100vh;
+background:
+radial-gradient(circle at 15% 20%,#633b9d,transparent 35%),
+radial-gradient(circle at 85% 80%,#43245f,transparent 35%),
+linear-gradient(135deg,#100b1c,#21132f,#120d20);
+}
+header{
+display:flex;justify-content:space-between;align-items:center;
+padding:16px 22px;border-radius:18px;margin-bottom:24px;
+}
+.small-logo{font-family:'Inter',sans-serif;font-size:25px;font-weight:800;color:#d5a7ff;letter-spacing:-1px}
+.logout,.back{
+background:#ffffff15;color:white;border:1px solid #ffffff22;
+padding:10px 18px;border-radius:10px;font-weight:600;font-size:13px;
+}
+.logout:hover,.back:hover{background:#ffffff22}
+.welcome{padding:26px 28px;border-radius:20px;margin-bottom:22px}
+.welcome h2{font-size:26px;margin-bottom:6px}
+#roleLabel{font-size:12px;font-weight:700;padding:4px 10px;background:#9252d633;border-radius:6px;margin-left:10px;color:#d4a5ff}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.menu-card{padding:24px;border-radius:18px;cursor:pointer;transition:.25s;min-height:135px}
+.menu-card:hover{transform:translateY(-4px);background:#ffffff16}
+.menu-card:hover .icon-box{transform:scale(1.1);background:linear-gradient(135deg,#a06bde,#d4a5ff)}
+.icon-box{
+width:54px;height:54px;border-radius:15px;
+background:linear-gradient(135deg,#7e3fbd,#a86dff);
+display:flex;align-items:center;justify-content:center;
+margin-bottom:16px;transition:.25s;
+box-shadow:0 10px 24px rgba(151,79,220,.4);
+}
+.icon-box svg{width:26px;height:26px;stroke:white;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.menu-card h3{font-size:16.5px;margin-bottom:6px;font-weight:700}
+.menu-card p{font-size:12.5px;color:#bcaecb;line-height:1.7}
+
+.panel{padding:26px;border-radius:20px;margin-top:20px}
+.panel h2{display:flex;align-items:center;gap:12px;margin-bottom:22px;font-size:22px}
+.panel h2 svg{width:28px;height:28px;stroke:#c993ff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.back{margin-bottom:20px}
+
+.item{
+padding:16px 18px;border:1px solid #ffffff20;
+border-radius:13px;background:#ffffff08;
+margin:12px 0;overflow-wrap:anywhere;
+}
+.item h3{font-size:15.5px;margin-bottom:8px;font-weight:700}
+.item p{font-size:13px;color:#d0c2dd;line-height:1.9}
+.item button{
+margin-top:10px;padding:9px 14px;border:0;
+border-radius:8px;background:#9557d0;color:white;
+font-weight:600;font-size:12.5px;margin-left:6px;
+}
+.item button.danger{background:#b33}
+.item-img{
+width:100%;max-height:220px;object-fit:cover;
+border-radius:10px;margin:8px 0;
+border:1px solid #ffffff20;
+}
+.note{border-right:3px solid #bb84fa;padding:12px 16px;background:#ffffff09;margin:10px 0;border-radius:8px;font-size:13.5px;line-height:1.8}
+
+/* ============ إحصائيات القائد ============ */
+.stats-grid{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+gap:12px;margin-bottom:25px;
+}
+.stat-card{
+padding:18px 16px;border-radius:14px;text-align:center;
+background:linear-gradient(135deg,rgba(146,82,214,.25),rgba(189,122,255,.15));
+border:1px solid rgba(189,122,255,.35);
+transition:.25s;
+}
+.stat-card:hover{transform:translateY(-3px);background:linear-gradient(135deg,rgba(146,82,214,.4),rgba(189,122,255,.25))}
+.stat-num{font-size:30px;font-weight:800;color:#d4a5ff;line-height:1.1;margin-bottom:6px}
+.stat-label{font-size:12px;color:#cbbbd8;font-weight:600}
+
+/* ============ بحث ============ */
+.search-box{
+position:relative;margin-bottom:16px;
+}
+.search-box input{padding-right:45px}
+.search-box svg{
+position:absolute;top:50%;right:14px;transform:translateY(-50%);
+width:18px;height:18px;stroke:#9889a9;fill:none;stroke-width:2;
+pointer-events:none;
+}
+
+/* ============ معاينة الصورة ============ */
+.preview-box{
+margin-top:10px;text-align:center;
+}
+.preview-box img{
+max-width:100%;max-height:150px;border-radius:10px;
+border:1px solid #ffffff30;
+}
+.preview-box button{
+margin-top:8px;padding:6px 12px;font-size:12px;
+background:#a33;border:0;border-radius:6px;color:white;
+}
+
+input[type="file"]{
+padding:10px;background:#ffffff08;border:1px dashed #ffffff30;
+cursor:pointer;font-size:13px;
+}
+input[type="file"]::file-selector-button{
+background:#9252d6;color:white;border:0;
+padding:8px 14px;border-radius:8px;margin-left:10px;
+cursor:pointer;font-weight:600;font-size:12.5px;
+font-family:'Cairo',sans-serif;
+}
+
+@media(max-width:600px){
+#appPage{padding:12px}
+.grid{grid-template-columns:1fr}
+.login-card{padding:38px 26px}
+.logo{font-size:34px}
+.menu-card{padding:20px}
+.icon-box{width:46px;height:46px}
+.icon-box svg{width:22px;height:22px}
+.stats-grid{grid-template-columns:repeat(2,1fr)}
+.stat-num{font-size:24px}
+}
+</style>
+</head>
+<body>
+
+<section id="authPage">
+<div id="rainLayer"></div>
+<div class="login-card glass">
+<div class="logo">Back2you</div>
+<div class="tagline">شنو مضيع؟ تريد تلكي غرض؟</div>
+<div class="subtitle">هنا حل مشاكلك</div>
+
+<div id="loginBox">
+<h2>أهلاً بعودتك</h2>
+<p class="muted">سجّل دخولك للمتابعة</p>
+<div class="field"><label>الإيميل أو الاسم الكامل</label><input id="loginEmail" placeholder="اكتب إيميلك أو اسمك"></div>
+<div class="field"><label>كلمة السر</label><input id="loginPassword" type="password" placeholder="اكتب كلمة السر"></div>
+<button class="primary" onclick="login()">دخول</button>
+<button class="link" onclick="showRegister()">ما عندك حساب؟ سجّل واحد جديد</button>
+</div>
+
+<div id="registerBox" class="hidden">
+<h2>إنشاء حساب جديد</h2>
+<p class="muted">انضم لمجتمع Back2you</p>
+<div class="field"><label>الاسم الكامل</label><input id="regName" placeholder="مثلاً: أحمد علي"></div>
+<div class="field"><label>الإيميل</label><input id="regEmail" type="email" placeholder="مثلاً: ahmed@gmail.com"></div>
+<div class="field"><label>كلمة السر</label><input id="regPassword" type="password" placeholder="6 أحرف على الأقل"></div>
+<div class="field"><label>تأكيد كلمة السر</label><input id="regConfirm" type="password" placeholder="أعد كتابة كلمة السر"></div>
+<button class="primary" onclick="register()">إنشاء الحساب</button>
+<button class="link" onclick="showLogin()">عندك حساب؟ سجّل دخول</button>
+</div>
+
+<div id="authMessage" class="status"></div>
+<p class="muted" style="font-size:10px;margin-top:28px">©️ 2026 BACK2YOU — جميع الحقوق محفوظة</p>
+</div>
+</section>
+
+<section id="appPage" class="hidden">
+<header class="glass">
+<div class="small-logo">Back2you</div>
+<div>
+<span id="roleLabel"></span>
+<button class="logout" onclick="logout()">خروج</button>
+</div>
+</header>
+
+<div class="welcome glass">
+<h2 id="welcomeTitle">أهلاً وسهلاً</h2>
+<p class="muted" id="welcomeText">دور على غرضك أو رجّع غرض غيرك</p>
+</div>
+
+<div id="dashboard" class="grid">
+<div class="menu-card glass" onclick="openSection('lost')">
+<div class="icon-box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+<h3>الأغراض الضايعة</h3><p>شوف الأغراض اللي بلّغوا عنها</p>
+</div>
+<div class="menu-card glass" onclick="openSection('publish')">
+<div class="icon-box"><svg viewBox="0 0 24 24"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></div>
+<h3>بلّغ عن غرض ضايع</h3><p>سجّل غرضك اللي ضاع</p>
+</div>
+<div class="menu-card glass" onclick="openSection('notes')">
+<div class="icon-box"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg></div>
+<h3>ملاحظاتي</h3><p>اكتب واحفظ ملاحظاتك</p>
+</div>
+<div class="menu-card glass" onclick="openSection('messages')">
+<div class="icon-box"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+<h3>راسل الإدارة</h3><p>دز رسالة للإدارة</p>
+</div>
+<div id="adminCard" class="menu-card glass hidden" onclick="openSection('admin')">
+<div class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+<h3>لوحة القائد</h3><p>إدارة البلاغات والرسائل</p>
+</div>
+</div>
+
+<div id="sectionPanel" class="panel glass hidden">
+<button class="back" onclick="backDashboard()">→ رجوع</button>
+<div id="sectionContent"></div>
+</div>
+
+<div id="appMessage" class="status"></div>
+</section>
+
+<script>
+const LOGIN_BG_IMAGE = "";
+if(LOGIN_BG_IMAGE){
+  document.documentElement.style.setProperty('--login-bg-image',`url('${LOGIN_BG_IMAGE}')`);
+}
+
+/* ============ مطر الكلمات الترحيبية ============ */
+(function createRain(){
+  const layer = document.getElementById("rainLayer");
+  if(!layer) return;
+  const words = [
+    "أهلاً وسهلاً","مرحباً","شنو مضيع؟","هنا حل مشاكلك",
+    "تريد تلكي غرض؟","Back2you","رجّع غرضك","دور على غرضك",
+    "سهل وسريع","مجتمع متعاون","أغراضك بأمان","بلّغ الآن"
+  ];
+  const count = 22;
+  for(let i=0;i<count;i++){
+    const span = document.createElement("span");
+    span.className = "rain-word";
+    span.textContent = words[Math.floor(Math.random()*words.length)];
+    const size = 14 + Math.random()*22; // 14-36px
+    const left = Math.random()*100;
+    const duration = 10 + Math.random()*15; // 10-25s
+    const delay = -Math.random()*duration; // سالب حتى يبدأ بمواقع مختلفة
+    span.style.left = left + "%";
+    span.style.fontSize = size + "px";
+    span.style.animationDuration = duration + "s";
+    span.style.animationDelay = delay + "s";
+    span.style.opacity = 0.15 + Math.random()*0.35;
+    layer.append(span);
+  }
+})();
+
+/* ============ إعدادات القائد ============ */
+const LEADER_USERNAME = "Haitham.s";
+const LEADER_PASSWORD = "Haitham2004";
+const LEADER_EMAIL    = "haitham.leader@back2you.local";
+
+/* ============ قاعدة البيانات ============ */
+const DB = {
+  get(key, def){ try{ const v=localStorage.getItem(key); return v?JSON.parse(v):def; }catch(e){ return def; } },
+  set(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); return true; }catch(e){ console.error("Storage:",e); return false; } }
+};
+
+(function initLeader(){
+  let users = DB.get("b2y_users", []);
+  if(!users.find(u => u.email === LEADER_EMAIL)){
+    users.push({
+      name:"Haitham", email:LEADER_EMAIL, username:LEADER_USERNAME,
+      password:LEADER_PASSWORD, role:"leader"
+    });
+    DB.set("b2y_users", users);
+  }
+})();
+
+let currentUser = DB.get("b2y_current", null);
+let tempImage = null; // تخزين مؤقت للصورة قبل النشر
+
+const $ = id => document.getElementById(id);
+const authMsg = t => { $("authMessage").textContent = t; };
+const appMsg  = t => { $("appMessage").textContent = t; };
+
+const ICONS = {
+  publish:  '<svg viewBox="0 0 24 24"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>',
+  lost:     '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+  notes:    '<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>',
+  messages: '<svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>',
+  admin:    '<svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+  search:   '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>'
+};
+
+/* ============ تبديل الشاشات ============ */
+function showLogin(){
+  $("loginBox").classList.remove("hidden");
+  $("registerBox").classList.add("hidden");
+  authMsg("");
+}
+function showRegister(){
+  $("loginBox").classList.add("hidden");
+  $("registerBox").classList.remove("hidden");
+  authMsg("");
+}
+
+/* ============ التسجيل ============ */
+function register(){
+  const name    = $("regName").value.trim();
+  const email   = $("regEmail").value.trim().toLowerCase();
+  const pass    = $("regPassword").value;
+  const confirm = $("regConfirm").value;
+
+  if(!name || !email || !pass || !confirm) return authMsg("⚠️ املأ كل الخانات لو سمحت");
+  if(pass.length < 6) return authMsg("⚠️ كلمة السر لازم 6 أحرف على الأقل");
+  if(pass !== confirm) return authMsg("⚠️ كلمة السر وتأكيدها ما يتطابقون");
+  if(email === LEADER_EMAIL || email === LEADER_USERNAME.toLowerCase()) return authMsg("⚠️ هذا الإيميل محجوز للإدارة");
+
+  const users = DB.get("b2y_users", []);
+  if(users.find(u => u.email === email)) return authMsg("⚠️ هذا الإيميل مسجّل من قبل — جرّب تسجيل الدخول");
+
+  users.push({ name, email, password: pass, role: "student" });
+  if(!DB.set("b2y_users", users)) return authMsg("⚠️ خطأ بالتخزين");
+
+  $("regName").value = ""; $("regPassword").value = ""; $("regConfirm").value = "";
+  $("regEmail").value = "";
+  $("loginEmail").value = email;
+  $("loginPassword").value = "";
+  showLogin();
+  authMsg("✅ تم إنشاء حسابك! سجّل دخولك بكتابة كلمة السر");
+}
+
+/* ============ تسجيل الدخول ============ */
+function login(){
+  const identifier = $("loginEmail").value.trim();
+  const password   = $("loginPassword").value;
+  if(!identifier || !password) return authMsg("⚠️ اكتب الإيميل وكلمة السر");
+
+  const idLower = identifier.toLowerCase();
+  const users   = DB.get("b2y_users", []);
+  const matches = users.filter(u =>
+    (u.email && u.email.toLowerCase() === idLower) ||
+    (u.username && u.username.toLowerCase() === idLower) ||
+    (u.name && u.name.toLowerCase() === idLower)
+  );
+
+  if(matches.length === 0) return authMsg("❌ الحساب ما موجود. جرّب الإيميل أو الاسم الكامل");
+
+  let user = matches[0];
+  if(matches.length > 1){
+    const em = matches.find(u => u.email && u.email.toLowerCase() === idLower);
+    if(em) user = em;
+    else return authMsg("❌ أكثر من حساب بنفس الاسم. اكتب الإيميل");
+  }
+
+  if(user.password !== password) return authMsg("❌ كلمة السر غلط. تأكد من الـ Caps Lock");
+
+  currentUser = { name: user.name, email: user.email, role: user.role };
+  DB.set("b2y_current", currentUser);
+  $("loginEmail").value = ""; $("loginPassword").value = "";
+  authMsg("");
+  showApp();
+}
+
+/* ============ خروج ============ */
+function logout(){
+  currentUser = null;
+  localStorage.removeItem("b2y_current");
+  $("appPage").classList.add("hidden");
+  $("authPage").classList.remove("hidden");
+  $("loginPassword").value = "";
+  appMsg("");
+  showLogin();
+}
+
+/* ============ عرض التطبيق ============ */
+function showApp(){
+  if(!currentUser) return;
+  $("authPage").classList.add("hidden");
+  $("appPage").classList.remove("hidden");
+  $("welcomeTitle").textContent = "أهلاً وسهلاً، " + currentUser.name;
+  $("roleLabel").textContent = currentUser.role === "leader" ? "قائد" : "طالب";
+  $("welcomeText").textContent = currentUser.role === "leader"
+    ? "مركز تحكم القائد — إدارة كل شي بمكان واحد"
+    : "دور على غرضك أو رجّع غرض غيرك — هنا حل مشاكلك";
+  $("adminCard").classList.toggle("hidden", currentUser.role !== "leader");
+  backDashboard();
+}
+
+/* ============ التنقل ============ */
+function openSection(section){
+  $("dashboard").classList.add("hidden");
+  $("sectionPanel").classList.remove("hidden");
+  appMsg("");
+  tempImage = null;
+  const c = $("sectionContent");
+
+  if(section === "publish"){
+    c.innerHTML = `
+      <h2>${ICONS.publish} بلّغ عن غرض ضايع</h2>
+      <div class="field"><label>اسم الغرض</label><input id="itemName" placeholder="مثلاً: موبايل سامسونج"></div>
+      <div class="field"><label>النوع</label>
+      <select id="category">
+        <option>أجهزة</option><option>فلوس</option>
+        <option>ملازم وكتب</option><option>أشياء ثانية</option>
+      </select></div>
+      <div class="field"><label>الوصف</label><textarea id="description" rows="3" placeholder="وصف مختصر للغرض"></textarea></div>
+      <div class="field"><label>وين ضاع</label><input id="location" placeholder="مثلاً: قاعة 5 - الطابق الأول"></div>
+      <div class="field"><label>تاريخ الضياع</label><input id="date" type="date"></div>
+      <div class="field"><label>وسيلة الاتصال</label><input id="contact" placeholder="رقم تلفون أو إيميل"></div>
+      <div class="field"><label>صورة الغرض (اختياري)</label>
+        <input type="file" id="imageInput" accept="image/*" onchange="handleImage(event)">
+        <div id="imagePreview" class="preview-box"></div>
+      </div>
+      <button class="primary" onclick="publishItem()">نشر البلاغ</button>`;
+  }
+
+  if(section === "lost"){
+    c.innerHTML = `
+      <h2>${ICONS.lost} الأغراض الضايعة</h2>
+      <div class="field"><label>بحث بالاسم أو الوصف</label>
+        <div class="search-box">
+          ${ICONS.search}
+          <input id="searchInput" placeholder="اكتب اسم الغرض..." oninput="loadItems()">
+        </div>
+      </div>
+      <div class="field"><label>النوع</label>
+      <select id="filter" onchange="loadItems()">
+        <option>الكل</option><option>أجهزة</option><option>فلوس</option>
+        <option>ملازم وكتب</option><option>أشياء ثانية</option>
+      </select></div>
+      <div id="itemsList"></div>`;
+    loadItems();
+  }
+
+  if(section === "notes"){
+    c.innerHTML = `
+      <h2>${ICONS.notes} ملاحظاتي</h2>
+      <div class="field"><label>ملاحظتك</label><textarea id="noteText" rows="4" placeholder="اكتب هنا..."></textarea></div>
+      <button class="primary" onclick="saveNote()">حفظ الملاحظة</button>
+      <div id="notesList"></div>`;
+    loadNotes();
+  }
+
+  if(section === "messages"){
+    c.innerHTML = `
+      <h2>${ICONS.messages} راسل الإدارة</h2>
+      <div class="field"><label>الموضوع</label><input id="subject" placeholder="موضوع الرسالة"></div>
+      <div class="field"><label>الرسالة</label><textarea id="message" rows="5" placeholder="اكتب رسالتك..."></textarea></div>
+      <button class="primary" onclick="sendMessage()">دز الرسالة</button>`;
+  }
+
+  if(section === "admin"){
+    if(currentUser.role !== "leader"){ c.innerHTML = "<h2>ما عندك صلاحية</h2>"; return; }
+    const items    = DB.get("b2y_items", []);
+    const messages = DB.get("b2y_messages", []);
+    const users    = DB.get("b2y_users", []).filter(u => u.role === "student");
+    const notes    = DB.get("b2y_notes", []);
+
+    c.innerHTML = `
+      <h2>${ICONS.admin} لوحة القائد</h2>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-num">${users.length}</div><div class="stat-label">👥 الطلاب</div></div>
+        <div class="stat-card"><div class="stat-num">${items.length}</div><div class="stat-label">📋 البلاغات</div></div>
+        <div class="stat-card"><div class="stat-num">${messages.length}</div><div class="stat-label">✉️ الرسائل</div></div>
+        <div class="stat-card"><div class="stat-num">${notes.length}</div><div class="stat-label">📝 الملاحظات</div></div>
+      </div>
+      <h3 style="margin-bottom:10px">📋 البلاغات</h3><div id="adminItems"></div>
+      <h3 style="margin:25px 0 10px">✉️ رسائل الطلاب</h3><div id="adminMessages"></div>
+      <h3 style="margin:25px 0 10px">👥 المستخدمين المسجلين</h3><div id="adminUsers"></div>
+      <button class="primary danger" style="margin-top:30px" onclick="resetAll()">⚠️ حذف كل البيانات (للتجربة)</button>`;
+    loadAdmin();
+  }
+}
+
+function backDashboard(){
+  $("sectionPanel").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+  appMsg("");
+}
+
+/* ============ معالجة الصور (ضغط + معاينة) ============ */
+function handleImage(ev){
+  const file = ev.target.files[0];
+  if(!file) return;
+  if(file.size > 5 * 1024 * 1024){
+    alert("⚠️ الصورة كبيرة. اختر صورة أقل من 5 ميجا");
+    ev.target.value = "";
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement("canvas");
+      const maxW = 500;
+      const scale = Math.min(1, maxW / img.width);
+      canvas.width = img.width * scale;
+      canvas.height = img.height * scale;
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      tempImage = canvas.toDataURL("image/jpeg", 0.7);
+      $("imagePreview").innerHTML = `
+        <img src="${tempImage}" alt="preview">
+        <br><button onclick="removeImage()">❌ إزالة الصورة</button>`;
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+function removeImage(){
+  tempImage = null;
+  const inp = $("imageInput"); if(inp) inp.value = "";
+  const p = $("imagePreview"); if(p) p.innerHTML = "";
+}
+
+/* ============ نشر بلاغ ============ */
+function publishItem(){
+  const name        = $("itemName").value.trim();
+  const description = $("description").value.trim();
+  const location    = $("location").value.trim();
+  const date        = $("date").value;
+  const contact     = $("contact").value.trim();
+  if(!name || !description || !location || !date || !contact)
+    return appMsg("⚠️ املأ كل الخانات الإلزامية");
+
+  const items = DB.get("b2y_items", []);
+  items.unshift({
+    id: Date.now(), name, description, location, date, contact,
+    category: $("category").value,
+    image: tempImage,
+    userName: currentUser.name, userEmail: currentUser.email,
+    createdAt: new Date().toISOString()
+  });
+  if(!DB.set("b2y_items", items))
+    return appMsg("⚠️ الذاكرة ممتلئة. جرّب بدون صورة أو احذف بلاغات قديمة");
+
+  tempImage = null;
+  appMsg("✅ تم نشر البلاغ بنجاح");
+  openSection("lost");
+}
+
+/* ============ عرض البلاغات مع بحث ============ */
+function loadItems(){
+  const list = $("itemsList");
+  if(!list) return;
+  const filter = $("filter").value;
+  const searchEl = $("searchInput");
+  const search = searchEl ? searchEl.value.trim().toLowerCase() : "";
+  const items = DB.get("b2y_items", []);
+  list.innerHTML = "";
+
+  const filtered = items.filter(x => {
+    if(filter !== "الكل" && x.category !== filter) return false;
+    if(!search) return true;
+    return (
+      x.name.toLowerCase().includes(search) ||
+      (x.description||"").toLowerCase().includes(search) ||
+      (x.location||"").toLowerCase().includes(search)
+    );
+  });
+
+  if(!filtered.length){
+    list.textContent = search ? "ما كو نتائج للبحث" : "ما كو بلاغات بعد";
+    return;
+  }
+
+  filtered.forEach(x => {
+    const box = document.createElement("div");
+    box.className = "item";
+    const h = document.createElement("h3");
+    h.textContent = "🔍 " + x.name;
+    box.append(h);
+
+    if(x.image){
+      const img = document.createElement("img");
+      img.src = x.image;
+      img.className = "item-img";
+      img.alt = x.name;
+      box.append(img);
+    }
+
+    const p = document.createElement("p");
+    p.style.whiteSpace = "pre-line";
+    p.textContent = `${x.description}\nالنوع: ${x.category} • المكان: ${x.location}\nالتاريخ: ${x.date} • التواصل: ${x.contact}\nبواسطة: ${x.userName}`;
+    box.append(p);
+    list.append(box);
+  });
+}
+
+/* ============ الملاحظات ============ */
+function saveNote(){
+  const text = $("noteText").value.trim();
+  if(!text) return appMsg("⚠️ اكتب ملاحظتك أول");
+  const notes = DB.get("b2y_notes", []);
+  notes.unshift({ id: Date.now(), text, userEmail: currentUser.email, createdAt: new Date().toISOString() });
+  DB.set("b2y_notes", notes);
+  $("noteText").value = "";
+  loadNotes();
+  appMsg("✅ انحفظت الملاحظة");
+}
+function loadNotes(){
+  const list = $("notesList");
+  if(!list) return;
+  const notes = DB.get("b2y_notes", []).filter(n => n.userEmail === currentUser.email);
+  list.innerHTML = "";
+  if(!notes.length){ list.textContent = "ما عندك ملاحظات بعد"; return; }
+  notes.forEach(n => {
+    const box = document.createElement("div");
+    box.className = "note";
+    box.textContent = n.text;
+    list.append(box);
+  });
+}
+
+/* ============ رسائل ============ */
+function sendMessage(){
+  const subject = $("subject").value.trim();
+  const text    = $("message").value.trim();
+  if(!subject || !text) return appMsg("⚠️ املأ الموضوع والرسالة");
+  const messages = DB.get("b2y_messages", []);
+  messages.unshift({
+    id: Date.now(), subject, text,
+    userName: currentUser.name, email: currentUser.email,
+    createdAt: new Date().toISOString()
+  });
+  DB.set("b2y_messages", messages);
+  $("subject").value = ""; $("message").value = "";
+  appMsg("✅ انرسلت الرسالة للإدارة");
+}
+
+/* ============ لوحة القائد ============ */
+function loadAdmin(){
+  const itemsBox    = $("adminItems");
+  const messagesBox = $("adminMessages");
+  const usersBox    = $("adminUsers");
+  if(!itemsBox || !messagesBox || !usersBox) return;
+
+  const items    = DB.get("b2y_items", []);
+  const messages = DB.get("b2y_messages", []);
+  const users    = DB.get("b2y_users", []);
+
+  itemsBox.innerHTML = items.length ? "" : "ما كو بلاغات بعد";
+  items.forEach(x => {
+    const box = document.createElement("div");
+    box.className = "item";
+    const h = document.createElement("h3");
+    h.textContent = x.name;
+    box.append(h);
+    if(x.image){
+      const img = document.createElement("img");
+      img.src = x.image; img.className = "item-img"; img.alt = x.name;
+      box.append(img);
+    }
+    const p = document.createElement("p");
+    p.textContent = `${x.category} • ${x.location} • بواسطة: ${x.userName}`;
+    const b = document.createElement("button");
+    b.textContent = "حذف"; b.className = "danger";
+    b.onclick = () => {
+      if(!confirm("تحذف هذا البلاغ؟")) return;
+      DB.set("b2y_items", items.filter(i => i.id !== x.id));
+      loadAdmin();
+      const c = $("sectionContent");
+      if(c) openSection("admin");
+    };
+    box.append(p, b);
+    itemsBox.append(box);
+  });
+
+  messagesBox.innerHTML = messages.length ? "" : "ما كو رسائل بعد";
+  messages.forEach(x => {
+    const box = document.createElement("div");
+    box.className = "item";
+    const h = document.createElement("h3");
+    h.textContent = x.subject;
+    const p = document.createElement("p");
+    p.textContent = `${x.userName} (${x.email}): ${x.text}`;
+    const b = document.createElement("button");
+    b.textContent = "حذف"; b.className = "danger";
+    b.onclick = () => {
+      if(!confirm("تحذف هذه الرسالة؟")) return;
+      DB.set("b2y_messages", messages.filter(m => m.id !== x.id));
+      openSection("admin");
+    };
+    box.append(h, p, b);
+    messagesBox.append(box);
+  });
+
+  usersBox.innerHTML = "";
+  users.forEach(u => {
+    const box = document.createElement("div");
+    box.className = "item";
+    const h = document.createElement("h3");
+    h.textContent = u.name + (u.role === "leader" ? " 👑 (قائد)" : "");
+    const p = document.createElement("p");
+    p.textContent = `الإيميل: ${u.email} • الدور: ${u.role === "leader" ? "قائد" : "طالب"}`;
+    box.append(h, p);
+    if(u.role !== "leader"){
+      const resetBtn = document.createElement("button");
+      resetBtn.textContent = "تغيير كلمة السر";
+      resetBtn.onclick = () => {
+        const np = prompt("كلمة السر الجديدة لـ " + u.name + " (6 أحرف على الأقل):");
+        if(!np) return;
+        if(np.length < 6) return alert("لازم 6 أحرف على الأقل");
+        const all = DB.get("b2y_users", []);
+        const i = all.findIndex(x => x.email === u.email);
+        if(i === -1) return;
+        all[i].password = np;
+        DB.set("b2y_users", all);
+        alert("✅ تغيّرت كلمة السر");
+      };
+      const delBtn = document.createElement("button");
+      delBtn.textContent = "حذف الحساب"; delBtn.className = "danger";
+      delBtn.onclick = () => {
+        if(!confirm("تحذف حساب " + u.name + "؟")) return;
+        DB.set("b2y_users", users.filter(x => x.email !== u.email));
+        openSection("admin");
+      };
+      box.append(resetBtn, delBtn);
+    }
+    usersBox.append(box);
+  });
+}
+
+/* ============ حذف كل البيانات ============ */
+function resetAll(){
+  if(!confirm("⚠️ راح ينحذف كل شي وراح تخرج. متأكد؟")) return;
+  if(!confirm("⚠️ متأكد 100%؟")) return;
+  ["b2y_users","b2y_items","b2y_notes","b2y_messages","b2y_current"].forEach(k => localStorage.removeItem(k));
+  currentUser = null;
+  alert("✅ انحذف كل شي. راح تنعاد الصفحة");
+  location.reload();
+}
+
+/* ============ بدء التشغيل ============ */
+if(currentUser){ showApp(); }
+else{
+  $("authPage").classList.remove("hidden");
+  $("appPage").classList.add("hidden");
+  showLogin();
+}
+</script>
+</body>
+</html>
