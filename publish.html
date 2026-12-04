@@ -1,0 +1,21 @@
+<h2>
+  <svg viewBox="0 0 24 24"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+  بلّغ عن غرض ضايع
+</h2>
+<div class="field"><label>اسم الغرض</label><input id="itemName" placeholder="مثلاً: موبايل"></div>
+<div class="field">
+  <label>النوع</label>
+  <select id="category">
+    <option>أجهزة</option><option>فلوس</option><option>ملازم وكتب</option><option>أشياء ثانية</option>
+  </select>
+</div>
+<div class="field"><label>الوصف</label><textarea id="description" rows="3"></textarea></div>
+<div class="field"><label>وين ضاع</label><input id="location" placeholder="مثلاً: قاعة 5"></div>
+<div class="field"><label>تاريخ الضياع</label><input id="date" type="date"></div>
+<div class="field"><label>وسيلة الاتصال</label><input id="contact" placeholder="رقم هاتف أو إيميل"></div>
+<div class="field">
+  <label>صورة الغرض (اختياري)</label>
+  <input type="file" id="imageInput" accept="image/*" onchange="handleImage(event)">
+  <div id="imagePreview" class="preview-box"></div>
+</div>
+<button class="primary" onclick="publishItem()">نشر البلاغ</button>

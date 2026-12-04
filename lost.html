@@ -1,0 +1,16 @@
+<h2>
+  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+  الأغراض الضايعة
+</h2>
+<div class="field">
+  <div class="search-box">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input id="searchInput" placeholder="بحث..." oninput="loadItems()">
+  </div>
+</div>
+<div class="field">
+  <select id="filter" onchange="loadItems()">
+    <option>الكل</option><option>أجهزة</option><option>فلوس</option><option>ملازم وكتب</option><option>أشياء ثانية</option>
+  </select>
+</div>
+<div id="itemsList">جاري التحميل...</div>
